@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The First 30 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,400&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--panel:#fbf8f1;--ink:#1d2236;--mute:#5d6378;--line:#c9c2ae;--gold:#9a6a12;--glow:rgba(154,106,18,.18);--blue:#2f4a8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1022;--panel:#131a33;--ink:#e8e6f0;--mute:#9aa0bd;--line:#2a3566;--gold:#f0c46a;--glow:rgba(240,196,106,.16);--blue:#7fa2ff}}
+:root[data-theme="dark"]{--bg:#0c1022;--panel:#131a33;--ink:#e8e6f0;--mute:#9aa0bd;--line:#2a3566;--gold:#f0c46a;--glow:rgba(240,196,106,.16);--blue:#7fa2ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0 0 8px;line-height:1.2}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:14px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;margin-bottom:16px;box-shadow:0 0 24px var(--glow),inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+nav{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:10px 2px;font:inherit;font-size:13px;cursor:pointer}
+nav button[aria-selected="true"]{color:var(--gold);border-color:var(--gold)}
+button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{background:var(--gold);color:var(--bg);border:0;border-radius:3px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:none;border:1px solid var(--line);border-radius:3px;padding:6px 12px;cursor:pointer;color:var(--mute);font-size:13px}
+textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px;margin:6px 0 10px}
+textarea{min-height:70px;resize:vertical}
+.lvl{display:flex;align-items:baseline;gap:12px}
+.lvl b{font:600 44px/1 Newsreader,serif;color:var(--gold)}
+.bar{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.attr{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:14px}
+.attr .bar{margin:0;height:6px}
+.quest{border-top:1px solid var(--line);padding:14px 0}
+.quest:first-of-type{border-top:0}
+.qh{display:flex;justify-content:space-between;gap:8px}
+.xp{color:var(--gold);font-weight:600;white-space:nowrap}
+.done{color:var(--mute)}.done h3::after{content:" ✓";color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.grid span{aspect-ratio:1;border:1px solid var(--line);border-radius:2px;font-size:11px;display:grid;place-items:center;color:var(--mute)}
+.grid .on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.fruits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fruit{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:12px;cursor:pointer}
+.fruit[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 12px var(--glow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips label{border:1px solid var(--line);border-radius:3px;padding:8px 12px;cursor:pointer}
+.chips input{width:auto;margin:0 6px 0 0}
+.log{border-left:2px solid var(--line);padding-left:12px;margin-bottom:12px;font-size:14px}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:3px;font-weight:600;z-index:9}
+.sr{position:absolute;left:-9999px}
+.mon{font:600 22px Newsreader,serif}.bar.red i{background:#c4553f}.bar.blue i{background:var(--blue)}.alert{border:1px solid #c4553f;border-radius:3px;padding:10px 12px;margin-bottom:12px;font-size:14px}.lands{display:grid;gap:8px}.land{border:1px solid var(--line);border-radius:3px;padding:12px}.land.cur{border-color:var(--gold)}.land.lock{opacity:.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var FR={Love:["1 Corinthians 13:1–13","When did I last put someone’s good ahead of my comfort?","Do one unrequested kind thing for someone today."],
+Joy:["Philippians 4:4–9","What gives me joy that doesn’t depend on circumstances?","Tell someone about one thing you’re grateful for."],
+Peace:["Colossians 3:12–15","Where is there tension I could help settle?","Take the first step toward reconciling with someone."],
+Patience:["James 1:19–27","How do I respond when I’m kept waiting or things go wrong?","Practise pausing before you answer in one difficult interaction."],
+Kindness:["Luke 10:25–37","Who is my neighbour right now, and what do they need?","Help a neighbour or colleague without being asked."],
+Goodness:["Micah 6:6–8","Where am I tempted to take the easy path over the right one?","Choose the right thing in one small decision today."],
+Faithfulness:["Luke 16:10–13","What small commitment have I been neglecting?","Finish one thing you promised."],
+Gentleness:["Proverbs 15:1–4","How do I sound when I disagree?","Respond softly in one moment you’d normally push back."],
+"Self-control":["Proverbs 25:28; Titus 2:11–14","What do I reach for when I’m stressed or bored?","Name one habit to pause today, and pause it."]};
+var STEPS=[["Study","Read the passage. What stood out?"],["Reflect",null],["Practise",null],["Review","What changed in how you think or act?"]];
+var PASS=[["Psalm 23","What does it mean that God is present with you today?"],["Proverbs 3:5–12","Where are you leaning on your own understanding?"],["John 1:1–18","What does this tell you about who Jesus is?"],["Matthew 5:1–12","Which of these do you find hardest to believe?"],["Philippians 4:4–9","What are you worried about, and what could you pray about instead?"],["James 1:19–27","Where is hearing easier than doing for you?"],["Luke 10:25–37","Who is the person you tend to walk past?"]];
+var TITLES=["Seeker","Learner","Follower","Disciple","Servant","Witness"];
+var LANDS=[
+{n:"The Glass Citadel",s:"Pride",f:"Gentleness",m:["Mirror Imp","Echo of Applause","Hollow Crown","Pedestal Wraith","Gilded Peacock","The Unteachable"],b:"The Self-Made King",d:"Glass Shard",g:["Belt of Truth","Ephesians 6:14"]},
+{n:"The Hoarded Vale",s:"Greed",f:"Kindness",m:["Coin Moth","Chest Mimic","Ledger Wraith","Barn-Builder Shade","Gold-Tongued Crow","The Never-Enough"],b:"The Hoarder Beneath",d:"Tarnished Coin",g:["Breastplate of Righteousness","Ephesians 6:14"]},
+{n:"The Veiled Gardens",s:"Lust",f:"Love",m:["Whisper Vine","Glass-Eyed Lure","Fogged Window","Counterfeit Lantern","Silken Snare","The Roving Gaze"],b:"The Siren of Longing",d:"Faded Petal",g:["Shoes of Peace","Ephesians 6:15"]},
+{n:"The Green Marsh",s:"Envy",f:"Joy",m:["Sidelong Glance","Scoreboard Sprite","Highlight-Reel Wisp","Fence-Grass Ghoul","Thorn of Comparison","The Bitter Root"],b:"The Eye That Never Closes",d:"Green Reed",g:["Shield of Faith","Ephesians 6:16"]},
+{n:"The Endless Table",s:"Gluttony",f:"Self-control",m:["Second-Helping Slime","Midnight Fridge Goblin","Endless Scroll Maw","Binge Beast","Hollow Feast Shade","The Never-Full"],b:"The Banquet King",d:"Crumb of Ash",g:["Helmet of Salvation","Ephesians 6:17"]},
+{n:"The Ember Wastes",s:"Wrath",f:"Patience",m:["Spark Sprite","Slammed-Door Brute","Grudge Cinder","Raised-Voice Harpy","Scorched-Earth Golem","The Slow Burn"],b:"The Furnace Lord",d:"Cooled Ember",g:["Sword of the Spirit","Ephesians 6:17"]},
+{n:"The Drowsy Fields",s:"Sloth",f:"Faithfulness",m:["Snooze Moth","Someday Sloth","Dusty-Bible Wisp","Tomorrow Fog","Heavy-Eyed Troll","The Shrug"],b:"The Lull Beneath the Hill",d:"Dust of Delay",g:["Mantle of Prayer","Ephesians 6:18"]}];
+var S,tab="today",sel="Patience",toastT;
+function load(){try{S=JSON.parse(localStorage.getItem("f30"))}catch(e){S=null}if(S)mig()}
+function mhp(l,i){return Math.round((i==6?150:40+5*i)*(1+.25*l))}
+function maxhp(){return 100+10*S.gear.length}
+function mult(){return 1+.08*S.gear.length}
+function addDays(d,n){return new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10)}
+function mig(){S.w=S.w||{l:0,i:0};S.mats=S.mats||{};S.rel=S.rel||{};S.gear=S.gear||[];if(S.hp==null)S.hp=100;if(S.mh==null)S.mh=S.w.l<7?mhp(S.w.l,S.w.i):0;S.last=S.last||day();S.kills=S.kills||0}
+function curName(){var L=LANDS[S.w.l];return S.w.i==6?L.b:L.m[S.w.i]}
+function attacks(){var t=day(),y=addDays(t,-1),d=S.last,n=0;for(;d<=y&&n<3;d=addDays(d,1)){if(new Date(d).getUTCDay()===0)continue;var x=S.done[d];if(x&&Object.keys(x).length)continue;n++}
+if(n&&S.w.l<7){var b=S.hp;S.hp=Math.max(10,S.hp-8*n);if(S.hp<b)S.alert=curName()+" struck while you were away ("+n+(n>1?" missed days":" missed day")+", −"+(b-S.hp)+" Resolve). Nothing else is lost."}
+S.last=t;save()}
+function slay(){if(S.w.i<6)S.mats[S.w.l]=(S.mats[S.w.l]||0)+1;else S.rel[S.w.l]=1;S.kills++;S.w.i++;if(S.w.i>6){S.w.l++;S.w.i=0}S.mh=S.w.l<7?mhp(S.w.l,S.w.i):0}
+function save(){try{localStorage.setItem("f30",JSON.stringify(S))}catch(e){}}
+function day(){return new Date().toISOString().slice(0,10)}
+function need(l){return 150+50*(l-1)}
+function lvl(){var x=S.xp,l=1;while(x>=need(l)){x-=need(l);l++}return{l:l,x:x,n:need(l)}}
+function toast(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(function(){t.style.display="none"},2200)}
+function award(n,a,type,text){var b=lvl().l,msg="+"+n+" XP";S.xp+=n;if(a)S.attr[a]=(S.attr[a]||0)+n;S.log.unshift({d:day(),t:type,x:text});
+if(S.w.l<7){var L=LANDS[S.w.l],nm=curName(),dm=Math.round(n*mult()*(a==L.f?1.5:1)*(S.hp<=30?.5:1));S.mh=Math.max(0,S.mh-dm);msg+=" · "+dm+" damage to "+nm;if(S.mh==0){if(S.w.i<6){slay();msg+=" · defeated! Drop: "+L.d}else msg+=" · staggered! Face the trial"}}
+S.hp=Math.min(maxhp(),S.hp+10);save();if(lvl().l>b)msg+=" · Level up!";toast(msg)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function today(){return S.done[day()]=S.done[day()]||{}}
+function daysPracticed(){return Object.keys(S.done).filter(function(k){return Object.keys(S.done[k]).length}).length}
+
+function render(){
+ var el=document.getElementById("app");
+ if(!S){return onboard(el)}
+ var L=lvl(),h='<div class="top"><div><h1>The First 30 Days</h1><div class="mute">Know. Grow. Live.</div></div><button class="ghost" onclick="theme()">Theme</button></div>';
+ h+='<div class="win"><div class="mute">Status</div><div class="lvl"><b>'+L.l+'</b><div><h2>'+esc(S.name)+', the '+TITLES[Math.min(L.l-1,5)]+'</h2></div></div>';
+ h+='<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+L.n+'" aria-valuenow="'+L.x+'"><i style="width:'+(L.x/L.n*100)+'%"></i></div><div class="mute">'+L.x+' / '+L.n+' XP</div>';
+ h+='<div style="margin-top:12px">';
+ S.focus.concat(Object.keys(S.attr).filter(function(k){return FR[k]&&S.focus.indexOf(k)<0})).forEach(function(f){var v=S.attr[f]||0;h+='<div class="attr"><span>'+f+'</span><div class="bar"><i style="width:'+Math.min(100,v/2)+'%"></i></div><span class="mute">'+v+' XP</span></div>'});
+ h+='</div></div>';
+ h+='<nav role="tablist">';[["today","Today"],["tree","Tree"],["week","Week"],["armory","Armory"],["progress","Progress"]].forEach(function(t){h+='<button role="tab" aria-selected="'+(tab==t[0])+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'});h+='</nav>';
+ h+=({today:vToday,tree:vTree,week:vWeek,armory:vArmory,progress:vProgress})[tab]();
+ h+='<p class="note">Levels and XP mark participation and learning. They say nothing about how loved, righteous or mature anyone is before God. Monsters stand for patterns in us, never for people, and Christ has already defeated sin; the game only helps you practise living in that. Gear is a game reward, not something that earns God’s favour. This is a prototype to support, not replace, church, community and your own time in Scripture.</p>';
+ el.innerHTML=h;
+}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function theme(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.setAttribute("data-theme",d=="dark"?"light":"dark")}
+
+function onboard(el){
+ var h='<h1>The First 30 Days</h1><p class="mute">A guided way to know Scripture, grow in character and live it out. Pick up to three areas to focus on. You can change them later.</p><div class="win"><label>Your name<input type="text" id="nm" maxlength="30" autocomplete="given-name"></label><div class="chips" id="fc">';
+ Object.keys(FR).forEach(function(f){h+='<label><input type="checkbox" value="'+f+'">'+f+'</label>'});
+ h+='</div><button class="btn" onclick="start()">Begin the journey</button></div>';
+ el.innerHTML=h;
+ document.getElementById("fc").addEventListener("change",function(e){var c=document.querySelectorAll("#fc input:checked");if(c.length>3){e.target.checked=false;toast("Choose up to three")}});
+}
+function start(){
+ var n=document.getElementById("nm").value.trim(),f=[].map.call(document.querySelectorAll("#fc input:checked"),function(i){return i.value});
+ if(!n||!f.length){toast("Add your name and at least one area");return}
+ S={name:n,focus:f,xp:0,attr:{},log:[],done:{},fp:{},weekly:[],start:day()};mig();save();render();
+}
+
+function qBlock(key,title,desc,xp,body,doneTxt){
+ var d=today()[key];
+ if(d)return '<div class="quest done"><div class="qh"><h3>'+title+'</h3><span class="xp">+'+xp+' XP</span></div><p class="mute">'+esc(doneTxt||"Completed today.")+'</p></div>';
+ return '<div class="quest"><div class="qh"><h3>'+title+'</h3><span class="xp">+'+xp+' XP</span></div><p class="mute">'+desc+'</p>'+body+'</div>';
+}
+function vToday(){
+ var n=Math.floor((new Date(day())-new Date(S.start))/864e5),p=PASS[(n+PASS.length*9)%PASS.length],t=today(),f=LANDS[Math.min(S.w.l,6)].f;
+ var h=vBattle()+'<div class="win"><h2>Today’s quests</h2><p class="mute">Day '+Math.min(n+1,30)+' of 30. Missing a day costs nothing. Come back whenever you’re ready.</p>';
+ h+=qBlock("scripture","Daily Scripture","Read <b>"+p[0]+"</b>. "+p[1],20,'<textarea id="q1" aria-label="Your reflection" placeholder="Write a sentence or two"></textarea><button class="btn" onclick="doQ(\'scripture\',20,\'Wisdom\')">Save reflection</button>',"Read "+p[0]);
+ h+=qBlock("prayer","Prayer","Set aside time to pray. XP does not depend on how long you pray.",15,'<button class="btn" onclick="doPrayer()">I prayed</button>',"Prayed today.");
+ h+=qBlock("act","Act on the Word","Put one teaching into practice. Focus today: <b>"+f+"</b>. "+FR[f][2],30,'<textarea id="q3" aria-label="What you did" placeholder="What did you do, and what happened?"></textarea><button class="btn" onclick="doQ(\'act\',30,\''+f+'\')">Log it</button>',"Acted on "+f.toLowerCase()+".");
+ return h+'</div>';
+}
+function doQ(k,xp,attr){
+ var id=k=="scripture"?"q1":"q3",v=document.getElementById(id).value.trim();
+ if(v.length<10){toast("Write at least a sentence first");return}
+ today()[k]=1;award(xp,attr,k=="scripture"?"Scripture":"Action",v);render();
+}
+function doPrayer(){today().prayer=1;award(15,"Discipline","Prayer","Prayed.");render()}
+
+function vTree(){
+ var h='<div class="win"><h2>Fruit of the Spirit</h2><p class="mute">Based on Galatians 5:22–23. These are areas for reflection, not scores of worth. Choose one to work through its four steps.</p><div class="fruits">';
+ Object.keys(FR).forEach(function(f){var d=(S.fp[f]||[]).filter(Boolean).length;h+='<button class="fruit" aria-pressed="'+(sel==f)+'" onclick="pick(\''+f+'\')"><b>'+f+'</b><div class="mute">'+d+' of 4 steps</div></button>'});
+ h+='</div></div>';
+ var fp=S.fp[sel]=S.fp[sel]||[0,0,0,0],r=FR[sel],cur=fp.indexOf(0);
+ h+='<div class="win"><h2>'+sel+'</h2>';
+ STEPS.forEach(function(s,i){
+  var prompt=i==0?"Read <b>"+r[0]+"</b>. "+s[1]:i==1?r[1]:i==2?r[2]:s[1];
+  var st=fp[i]?'<p class="mute">Done: '+esc(fp[i])+'</p>':(i==cur?'<textarea id="st" aria-label="Your response"></textarea><button class="btn" onclick="doStep('+i+')">Complete step</button>':'<p class="mute">Unlocks after the step before it.</p>');
+  h+='<div class="quest"><div class="qh"><h3>'+s[0]+'</h3><span class="xp">+25 XP</span></div><p class="mute">'+prompt+'</p>'+st+'</div>';
+ });
+ return h+'</div>';
+}
+function pick(f){sel=f;render()}
+function doStep(i){
+ var v=document.getElementById("st").value.trim();if(v.length<10){toast("Write at least a sentence first");return}
+ S.fp[sel][i]=v;award(25,sel,STEPS[i][0]+" · "+sel,v);
+ if(S.focus.indexOf(sel)<0&&S.focus.length<3){}
+ render();
+}
+
+function vWeek(){
+ var wk=S.weekly,h='<div class="win"><h2>Weekly reflection</h2><p class="mute">Once a week, look back. +50 XP.</p>';
+ var last=wk[0],ok=!last||(new Date(day())-new Date(last.d))>=6*864e5;
+ if(ok){h+='<label>What did I learn?<textarea id="w1"></textarea></label><label>What challenged me?<textarea id="w2"></textarea></label><label>What can I apply this week?<textarea id="w3"></textarea></label><button class="btn" onclick="doWeek()">Save reflection</button>'}
+ else h+='<p>You reflected on '+last.d+'. The next one opens in a few days.</p>';
+ wk.forEach(function(w){h+='<div class="log"><b>'+w.d+'</b><br>Learned: '+esc(w.a)+'<br>Challenged: '+esc(w.b)+'<br>Apply: '+esc(w.c)+'</div>'});
+ return h+'</div>';
+}
+function doWeek(){
+ var a=w1.value.trim(),b=w2.value.trim(),c=w3.value.trim();if(!a||!b||!c){toast("Answer all three questions");return}
+ S.weekly.unshift({d:day(),a:a,b:b,c:c});award(50,"Knowledge","Weekly reflection",a);render();
+}
+
+function vProgress(){
+ var n=Math.floor((new Date(day())-new Date(S.start))/864e5),h='<div class="win"><h2>Progress report</h2><p>'+daysPracticed()+' days practised · '+S.log.length+' entries · '+S.xp+' XP</p><div class="grid">';
+ for(var i=0;i<30;i++){var d=new Date(new Date(S.start).getTime()+i*864e5).toISOString().slice(0,10),on=S.done[d]&&Object.keys(S.done[d]).length;h+='<span class="'+(on?"on":"")+'" title="'+d+'">'+(i+1)+'</span>'}
+ h+='</div><p class="mute" style="margin-top:10px">Filled squares are days you did at least one quest. Gaps are fine.</p></div><div class="win"><h2>Journal</h2>';
+ if(!S.log.length)h+='<p class="mute">Complete a quest and your reflections will collect here.</p>';
+ S.log.slice(0,30).forEach(function(l){h+='<div class="log"><b>'+l.d+' · '+esc(l.t)+'</b><br>'+esc(l.x)+'</div>'});
+ h+='</div><button class="ghost" onclick="reset()">Start over</button>';return h;
+}
+function vBattle(){
+ if(S.w.l>6)return '<div class="win"><h2>All seven lands cleared</h2><p class="mute">Every monster and boss is defeated. Keep practising; the work of growing in Christ continues.</p></div>';
+ var L=LANDS[S.w.l],i=S.w.i,mx=mhp(S.w.l,i),h='';
+ if(S.alert)h+='<div class="alert" role="status">'+esc(S.alert)+' <button class="ghost" onclick="S.alert=null;save();render()">Dismiss</button></div>';
+ h+='<div class="win"><div class="mute">Land '+(S.w.l+1)+' of 7 · '+L.n+' · the sin of '+L.s+'</div><div class="mon">'+esc(curName())+'</div><div class="mute">'+(i==6?'Boss':'Monster '+(i+1)+' of 6')+'. Practising '+L.f+' deals +50% damage here.</div>';
+ h+='<div class="bar red"><i style="width:'+(S.mh/mx*100)+'%"></i></div><div class="mute">'+S.mh+' / '+mx+' HP</div>';
+ h+='<div class="bar blue"><i style="width:'+(S.hp/maxhp()*100)+'%"></i></div><div class="mute">Resolve '+S.hp+' / '+maxhp()+(S.hp<=30?' · Weary: damage halved until Resolve is above 30. Any quest restores 10.':'')+'</div>';
+ if(i==6&&S.mh==0)h+='<div class="quest"><h3>Boss trial</h3><p class="mute">'+esc(L.b)+' is staggered. Land the final blow in real life: name one concrete step you’ll take this week against '+L.s.toLowerCase()+'.</p><textarea id="tr" aria-label="Your trial"></textarea><button class="btn" onclick="doTrial()">Strike the final blow</button></div>';
+ return h+'</div>';
+}
+function doTrial(){var v=document.getElementById("tr").value.trim();if(v.length<10){toast("Write at least a sentence first");return}
+ var nm=curName();slay();S.log.unshift({d:day(),t:"Trial · "+nm,x:v});save();toast(nm+" defeated! Relic gained");render()}
+function vArmory(){
+ var h='<div class="win"><h2>Armory</h2><p class="mute">Craft each piece from 5 land materials plus the boss relic. Every piece adds 8% damage and 10 Resolve. Based on the armor of God in Ephesians 6.</p><div class="lands">';
+ LANDS.forEach(function(L,li){var m=S.mats[li]||0,r=S.rel[li],has=S.gear.indexOf(li)>=0,st=li<S.w.l?'Cleared':li==S.w.l?'Current':'Locked';
+  h+='<div class="land '+(li==S.w.l?'cur':li>S.w.l?'lock':'')+'"><b>'+L.g[0]+'</b> <span class="mute">('+L.g[1]+')</span><div class="mute">'+L.n+' · '+L.s+' · '+st+'</div><div class="mute">'+L.d+' '+m+'/5 · Boss relic '+(r||has?'✓':'–')+'</div>'+(has?'<div class="xp">Crafted</div>':'<button class="btn" style="margin-top:8px" '+(m>=5&&r?'':'disabled')+' onclick="craft('+li+')">Craft</button>')+'</div>'});
+ return h+'</div></div>';
+}
+function craft(li){if((S.mats[li]||0)>=5&&S.rel[li]){S.mats[li]-=5;S.rel[li]=0;S.gear.push(li);S.hp=Math.min(maxhp(),S.hp+10);save();toast("Crafted "+LANDS[li].g[0]);render()}}
+function reset(){if(confirm("Delete all progress on this device?")){try{localStorage.removeItem("f30")}catch(e){}S=null;render()}}
+load();if(S)attacks();render();
+</script>
+</body>
+</html>
